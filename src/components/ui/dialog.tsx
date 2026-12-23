@@ -1,0 +1,4 @@
+import type React from 'react';
+import * as D from '@radix-ui/react-dialog'; import {X} from 'lucide-react'; import {cn} from '@/lib/utils';
+export const Dialog=D.Root; export const DialogHeader=({className,...p}:React.HTMLAttributes<HTMLDivElement>)=><div className={cn('flex flex-col space-y-2 text-left',className)} {...p}/>; export const DialogTitle=D.Title; export const DialogDescription=D.Description;
+export function DialogContent({className,children,...props}:D.DialogContentProps){return <D.Portal><D.Overlay className="fixed inset-0 z-[90] bg-black/60 backdrop-blur-sm"/><D.Content className={cn('fixed left-1/2 top-1/2 z-[100] max-h-[90vh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border bg-white p-6 shadow-2xl',className)} {...props}>{children}<D.Close className="absolute right-4 top-4 rounded-md p-1 text-gw-ink/50 hover:bg-black/5" aria-label="Close"><X className="h-4 w-4"/></D.Close></D.Content></D.Portal>}

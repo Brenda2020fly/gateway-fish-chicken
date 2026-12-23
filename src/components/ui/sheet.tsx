@@ -1,0 +1,4 @@
+import type React from 'react';
+import * as D from '@radix-ui/react-dialog'; import {X} from 'lucide-react'; import {cn} from '@/lib/utils';
+export const Sheet=D.Root; export const SheetHeader=({className,...p}:React.HTMLAttributes<HTMLDivElement>)=><div className={cn('flex flex-col space-y-1.5',className)} {...p}/>; export const SheetTitle=D.Title; export const SheetDescription=D.Description;
+export function SheetContent({className,children,...props}:D.DialogContentProps){return <D.Portal><D.Overlay className="fixed inset-0 z-[90] bg-black/50 backdrop-blur-[2px]"/><D.Content className={cn('fixed inset-y-0 right-0 z-[100] h-full w-[min(100%,28rem)] overflow-y-auto border-l bg-white p-6 shadow-2xl outline-none',className)} {...props}>{children}<D.Close className="absolute right-5 top-5 rounded-md p-1 text-gw-ink/50 hover:bg-black/5" aria-label="Close"><X className="h-4 w-4"/></D.Close></D.Content></D.Portal>}
